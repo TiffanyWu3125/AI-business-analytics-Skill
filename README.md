@@ -1,2 +1,40 @@
-# -Skill
-Retail Membership Analytics and Automated Weekly Reporting Skill
+# AI Business Analytics Assistant Skill
+
+**funny idea｜AI智能经营分析助手 · 会员经营周报**
+
+将会员订单整理成可按周次和成交渠道筛选的HTML看板，并生成PDF经营报告。计算在本机完成，无需配置模型密钥。
+
+![模拟数据生成的会员经营周报](docs/preview.png)
+
+## 使用方式
+
+- **直接打开网页。** 下载并解压仓库，用桌面版Edge或Chrome打开 [周报工作台](assets/weekly.html)。下载空白模板，填好后点“导入订单”。每次导入会替换当前数据，请同时选中需要的历史文件。
+- **作为Codex Skill使用。** 将包含SKILL.md的文件夹命名为 `funny-idea-weekly`，放入自己的 `~/.codex/skills/`。在Codex中输入“使用$funny-idea-weekly读取指定文件夹，生成本周会员经营周报”。脚本依赖见下方。
+- **命令行生成。** 安装Node.js与Playwright，使用本机Edge或安装Chromium。在仓库根目录运行以下命令。将各周的文件放在data文件夹中。
+
+```sh
+npm install --no-save playwright
+npx playwright install chromium
+node scripts/weekly.cjs ./data ./reports
+```
+
+也可以在最后加上目标周的周一日期，例如 `2026-06-22`。默认选取有订单的最新一周，同名文件自动另存。
+
+## 输入与计算
+
+[下载Excel模板](assets/每周订单模板.xlsx)，从第6行开始填写。也支持首行为同名列的UTF-8 CSV。
+
+| 字段 | 填写规则 |
+| --- | --- |
+| 成交日期 | 例如2026-06-22 |
+| 订单编号 | 一笔已支付订单一行，全局唯一，建议用脱敏文本 |
+| 会员编号 | 跨周、跨渠道保持一致的脱敏编号 |
+| 成交渠道 | 例如线下门店、微信小程序 |
+| 主品类 | 跨品类订单只选一个主品类 |
+| 实付金额 | 非负人民币金额，最多两位小数 |
+
+按周一至周日汇总。完全重复的订单合并，编号相同但明细冲突时停止导入。前后两周存在无订单记录的日期时，暂停计算环比。周内复购率按一周内至少下两单的会员占购买会员的比例计算。RFM分群回看周末前180天，历史不足时提示覆盖天数。
+
+## 数据边界
+
+预览图来自虚构数据，仓库不包含订单明细。报告使用统计规则生成，未接入大语言模型。HTML导出包含全部导入周次的汇总，PDF仅显示所选周次和渠道。实际使用时请将订单和报告保存在私有目录。

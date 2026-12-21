@@ -1,0 +1,13 @@
+node_modules/
+.env*
+*.csv
+*.xlsx
+!assets/每周订单模板.xlsx
+*.pdf
+*.html
+!assets/weekly.html
+每周数据/
+周报归档/
+data/
+reports/
+.DS_Store

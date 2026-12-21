@@ -1,0 +1,4 @@
+interface:
+  display_name: "funny idea会员经营周报"
+  short_description: "按周导入会员订单，核对跨周重复与缺失日期，生成经营看板和PDF分析周报"
+  default_prompt: "使用 $funny-idea-weekly 更新会员经营周报，检查数据并输出HTML和PDF。"
